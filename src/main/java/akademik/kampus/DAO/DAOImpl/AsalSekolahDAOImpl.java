@@ -12,7 +12,11 @@ import java.sql.*;
 
 public class AsalSekolahDAOImpl implements AsalSekolahDAO {
 
-    private static final String SELECT_JOIN = "SELECT s.id_sekolah, s.npsn, s.nama_sekolah, s.jenis_sekolah, k.id_kecamatan, k.nama_kecamatan, kabupaten_kota, provinsi FROM asal_sekolah s JOIN kecamatan k ON s.id_kecamatan = k.id_kecamatan";
+    private static final String SELECT_JOIN =
+            "SELECT s.id_sekolah, s.npsn, s.nama_sekolah, s.jenis_sekolah, " +
+            "k.id_kecamatan, k.nama_kecamatan, k.kabupaten_kota, k.provinsi " +
+            "FROM asal_sekolah s " +
+            "JOIN kecamatan k ON s.id_kecamatan = k.id_kecamatan";
 
     @Override
     public void insert(AsalSekolah as) throws SQLException {
@@ -35,7 +39,7 @@ public class AsalSekolahDAOImpl implements AsalSekolahDAO {
 
     @Override
     public List<AsalSekolah> findAll() throws SQLException {
-        String sql = SELECT_JOIN + " ORDER BY id_sekolah";
+        String sql = SELECT_JOIN + " ORDER BY s.id_sekolah";
         List<AsalSekolah> isiData = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql);
@@ -49,7 +53,7 @@ public class AsalSekolahDAOImpl implements AsalSekolahDAO {
 
     @Override
     public AsalSekolah findById(int id_sekolah) throws SQLException {
-        String sql = SELECT_JOIN + " WHERE id_sekolah = ?";
+        String sql = SELECT_JOIN + " WHERE s.id_sekolah = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_sekolah);

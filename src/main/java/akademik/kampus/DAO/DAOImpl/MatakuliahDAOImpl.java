@@ -14,7 +14,15 @@ import java.util.ArrayList;
 import java.time.Year;
 
 public class MatakuliahDAOImpl implements MatakuliahDAO {
-    private static final String SELECT_JOIN = "SELECT mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, km.id_kategori, km.nama_kategori, kr.id_kurikulum, kr.tahun_kurikulum, kr.nama_kurikulum, j.id_jurusan, j.kode_jurusan, j.nama_jurusan, j.jenjang FROM matakuliah mk JOIN kategori_matakuliah km ON mk.id_kategori = km.id_kategori JOIN kurikulum kr ON mk.id_kurikulum = kr.id_kurikulum JOIN jurusan j ON kr.id_jurusan = j.id_jurusan";
+    private static final String SELECT_JOIN =
+            "SELECT mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, " +
+            "km.id_kategori, km.nama_kategori, " +
+            "kr.id_kurikulum, kr.tahun_kurikulum, kr.nama_kurikulum, " +
+            "j.id_jurusan, j.kode_jurusan, j.nama_jurusan, j.jenjang " +
+            "FROM matakuliah mk " +
+            "JOIN kategori_matakuliah km ON mk.id_kategori = km.id_kategori " +
+            "JOIN kurikulum kr ON mk.id_kurikulum = kr.id_kurikulum " +
+            "JOIN jurusan j ON kr.id_jurusan = j.id_jurusan";
 
     @Override
     public void inser(Matakuliah mk) throws SQLException {

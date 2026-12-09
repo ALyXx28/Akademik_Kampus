@@ -20,11 +20,34 @@ import java.time.Year;
 
 public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
-        private static final String SELECT_JOIN = "SELECT pm.id_pengampu, pm.tahun_akademik, pm.semester_akademik, d.nidn, d.nama_dosen, d.jenis_kelamin, d.tempat_lahir, d.alamat, d.no_hp, d.email, j.id_jurusan AS djrs_id_jurusan, j.kode_jurusan AS djrs_kode_jurusan, j.nama_jurusan AS djrs_jenjang, bi.id_bidang, p.id_pangkat, p.nama_pangkat, g.id_golongan, g.kode_golongan, g.keterangan, mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, km.id_kategori, km.nama_kategori, kr.id_kurikulum, kr.tahun_kurikulum, kr.nama_kurikulum, jk.id_jurusan AS kjrs_id_jurusan, jk.kode_jurusan AS kjrs_kode_jurusan, jk.nama_jurusan AS kjrs_nama_jurusan, jk.jenjang AS kjrs_jenjang FROM pengampu_matakuliah pm JOIN dosen d ON pm.nidn = d.nidn JOIN jurusan j ON d.id_jurusan = j.id_jurusan JOIN bidang_ilmu bi ON d.id_bidang = bi.id_bidang JOIN pangkat_akademik p ON d.id_pangkat = p.id_pangkat JOIN golongan g ON d.id_golongan = g.id_golongan JOIN matakuliah mk ON pm.kode_mk = mk.kode_mk JOIN kategori_matakuliah km ON mk.id_kategori = km.id_kategori JOIN kurikulum kr ON mk.id_kurikulum = kr.id_kurikulum JOIN jurusan jk ON kr.id_jurusan = jk.id_jurusan";
+        private static final String SELECT_JOIN =
+                        "SELECT pm.id_pengampu, pm.tahun_akademik, pm.semester_akademik, " +
+                        "d.nidn, d.nama_dosen, d.jenis_kelamin, d.tempat_lahir, d.tanggal_lahir, " +
+                        "d.alamat, d.no_hp, d.email, " +
+                        "j.id_jurusan AS djrs_id_jurusan, j.kode_jurusan AS djrs_kode_jurusan, " +
+                        "j.nama_jurusan AS djrs_nama_jurusan, j.jenjang AS djrs_jenjang, " +
+                        "bi.id_bidang, bi.nama_bidang, " +
+                        "p.id_pangkat, p.nama_pangkat, " +
+                        "g.id_golongan, g.kode_golongan, g.keterangan, " +
+                        "mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, " +
+                        "km.id_kategori, km.nama_kategori, " +
+                        "kr.id_kurikulum, kr.tahun_kurikulum, kr.nama_kurikulum, " +
+                        "jk.id_jurusan AS kjrs_id_jurusan, jk.kode_jurusan AS kjrs_kode_jurusan, " +
+                        "jk.nama_jurusan AS kjrs_nama_jurusan, jk.jenjang AS kjrs_jenjang " +
+                        "FROM pengampu_matakuliah pm " +
+                        "JOIN dosen d ON pm.nidn = d.nidn " +
+                        "JOIN jurusan j ON d.id_jurusan = j.id_jurusan " +
+                        "JOIN bidang_ilmu bi ON d.id_bidang = bi.id_bidang " +
+                        "JOIN pangkat_akademik p ON d.id_pangkat = p.id_pangkat " +
+                        "JOIN golongan g ON d.id_golongan = g.id_golongan " +
+                        "JOIN matakuliah mk ON pm.kode_mk = mk.kode_mk " +
+                        "JOIN kategori_matakuliah km ON mk.id_kategori = km.id_kategori " +
+                        "JOIN kurikulum kr ON mk.id_kurikulum = kr.id_kurikulum " +
+                        "JOIN jurusan jk ON kr.id_jurusan = jk.id_jurusan";
 
         @Override
         public void insert(PengampuMatakuliah pm) throws SQLException {
-                String sql = "INSERT INTO pengampu_matakuliah (id_pengampu, nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO pengampu_matakuliah (id_pengampu, nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?)";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -61,7 +84,7 @@ public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
         @Override
         public PengampuMatakuliah findById(int id_pengampu) throws SQLException {
-                String sql = SELECT_JOIN + " WHERE id_pengampu = ?";
+                String sql = SELECT_JOIN + " WHERE pm.id_pengampu = ?";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -114,10 +137,10 @@ public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
         private Jurusan buatJurusan(ResultSet rs, String alias) throws SQLException {
                 return new Jurusan(
-                                rs.getInt("id_jurusan"),
-                                rs.getString("kode_jurusan"),
-                                rs.getString("nama_jurusan"),
-                                rs.getString("jenjang"));
+                                rs.getInt(alias + "id_jurusan"),
+                                rs.getString(alias + "kode_jurusan"),
+                                rs.getString(alias + "nama_jurusan"),
+                                rs.getString(alias + "jenjang"));
         }
 
         private PengampuMatakuliah buatPengampuMatakuliah(ResultSet rs) throws SQLException {

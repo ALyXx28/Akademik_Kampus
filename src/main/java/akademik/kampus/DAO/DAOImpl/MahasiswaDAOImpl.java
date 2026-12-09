@@ -15,7 +15,22 @@ import akademik.kampus.Model.Mahasiswa;
 import java.util.ArrayList;
 
 public class MahasiswaDAOImpl implements MahasiswaDAO {
-    private static final String SELECT_JOIN = "SELECT m.nim, m.nama_mahasiswa, m.jenis_kelamin, m.tempat_lahir, m.tanggal_lahir, m.alamat, m.tahun_masuk, m.status_mahasiswa, m.no_hp, m.email, k.id_kecamatan AS mhs_id_kecamatan, k.nama_kecamatan AS mhs_nama_kecamatan, k.kabupaten_kota AS mhs_kabupaten_kota, k.provinsi AS mhs_provinsi, j.id_jurusan AS mhs_id_jurusan, j.kode_jurusan AS mhs_kode_jurusan, j.nama_jurusan AS mhs_nama_jurusan, j.jenjang AS mhs_jenjang, s.id_sekolah AS mhs_id_sekolah, s.npsn AS mhs_npsn, s.nama_sekolah AS mhs_nama_sekolah, s.jenis_sekolah AS mhs_jenis_sekolah, sk.id_kecamatan AS sek_id_kecamatan, sk.nama_kecamatan AS sek_nama_kecamatan, sk.kabupaten_kota AS sek_kabupaten_kota, sk.provinsi AS sek_provinsi FROM mahasiswa m JOIN kecamatan k ON m.id_kecamatan = k.id_kecamatan JOIN jurusan j ON m.id_jurusan = j.id_jurusan JOIN asal_sekolah s ON m.id_sekolah = s.id_sekolah JOIN kecamatan sk ON s.id_kecamatan = sk.id_kecamatan";
+    private static final String SELECT_JOIN =
+            "SELECT m.nim, m.nama_mahasiswa, m.jenis_kelamin, m.tempat_lahir, m.tanggal_lahir, " +
+            "m.alamat, m.tahun_masuk, m.status_mahasiswa, m.no_hp, m.email, " +
+            "k.id_kecamatan AS mhs_id_kecamatan, k.nama_kecamatan AS mhs_nama_kecamatan, " +
+            "k.kabupaten_kota AS mhs_kabupaten_kota, k.provinsi AS mhs_provinsi, " +
+            "j.id_jurusan AS mhs_id_jurusan, j.kode_jurusan AS mhs_kode_jurusan, " +
+            "j.nama_jurusan AS mhs_nama_jurusan, j.jenjang AS mhs_jenjang, " +
+            "s.id_sekolah AS mhs_id_sekolah, s.npsn AS mhs_npsn, " +
+            "s.nama_sekolah AS mhs_nama_sekolah, s.jenis_sekolah AS mhs_jenis_sekolah, " +
+            "sk.id_kecamatan AS sek_id_kecamatan, sk.nama_kecamatan AS sek_nama_kecamatan, " +
+            "sk.kabupaten_kota AS sek_kabupaten_kota, sk.provinsi AS sek_provinsi " +
+            "FROM mahasiswa m " +
+            "JOIN kecamatan k ON m.id_kecamatan = k.id_kecamatan " +
+            "JOIN jurusan j ON m.id_jurusan = j.id_jurusan " +
+            "JOIN asal_sekolah s ON m.id_sekolah = s.id_sekolah " +
+            "JOIN kecamatan sk ON s.id_kecamatan = sk.id_kecamatan";
 
     @Override
     public void insert(Mahasiswa m) throws SQLException {
@@ -103,7 +118,7 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
 
     @Override
     public void delete(String nim) throws SQLException {
-        String sql = "DELETE FROM mahasiswa WHERE mim = ?";
+        String sql = "DELETE FROM mahasiswa WHERE nim = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -118,10 +133,10 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
 
     private Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
         return new Kecamatan(
-                rs.getInt("id_kecamatan"),
-                rs.getString("nama_kecamatan"),
-                rs.getString("kabupaten_kota"),
-                rs.getString("provinsi"));
+                rs.getInt(alias + "id_kecamatan"),
+                rs.getString(alias + "nama_kecamatan"),
+                rs.getString(alias + "kabupaten_kota"),
+                rs.getString(alias + "provinsi"));
     }
 
     private Mahasiswa buatMahasiswa(ResultSet rs) throws SQLException {
@@ -134,16 +149,16 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
         Kecamatan kecamatanSekolah = buatKecamatan(rs, "sek_");
 
         Jurusan jurusan = new Jurusan(
-                rs.getInt("id_jurusan"),
-                rs.getString("kode_jurusan"),
-                rs.getString("nama_jurusan"),
-                rs.getString("jenjang"));
+                rs.getInt("mhs_id_jurusan"),
+                rs.getString("mhs_kode_jurusan"),
+                rs.getString("mhs_nama_jurusan"),
+                rs.getString("mhs_jenjang"));
 
         AsalSekolah asalSekolah = new AsalSekolah(
-                rs.getInt("id_sekolah"),
-                rs.getString("npsn"),
-                rs.getString("nama_sekolah"),
-                rs.getString("jenis_sekolah"),
+                rs.getInt("mhs_id_sekolah"),
+                rs.getString("mhs_npsn"),
+                rs.getString("mhs_nama_sekolah"),
+                rs.getString("mhs_jenis_sekolah"),
                 kecamatanSekolah);
 
         return new Mahasiswa(

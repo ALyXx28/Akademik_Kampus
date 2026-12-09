@@ -2,6 +2,7 @@ package akademik.kampus.Model;
 
 import java.math.BigDecimal;
 import java.time.Year;
+import java.util.Set;
 
 public class Nilai {
     private int id_nilai;
@@ -14,9 +15,10 @@ public class Nilai {
     private BigDecimal nilai_uts;
     private BigDecimal nilai_uas;
     private BigDecimal nilai_angka;
-    private char nilai_huruf;
+    private String nilai_huruf;
     private BigDecimal bobot;
     private static final BigDecimal MAX_NILAI = new BigDecimal("100");
+    private static final Set<String> VALID_HURUF = Set.of("A", "A-", "B+", "B", "B-", "C+", "C", "D", "E");
 
     private BigDecimal validasiRentangNilai(BigDecimal nilai, String namaField) {
         if (nilai == null || nilai.compareTo(BigDecimal.ZERO) < 0 || nilai.compareTo(MAX_NILAI) > 0) {
@@ -27,7 +29,7 @@ public class Nilai {
 
     public Nilai(int id_nilai, Mahasiswa mahasiswa, Matakuliah matakuliah, PengampuMatakuliah pengampu_matakuliah,
             Year tahun_akademik, int semester_akademik, BigDecimal nilai_tugas, BigDecimal nilai_uts,
-            BigDecimal nilai_uas, BigDecimal nilai_angka, char nilai_huruf, BigDecimal bobot) {
+            BigDecimal nilai_uas, BigDecimal nilai_angka, String nilai_huruf, BigDecimal bobot) {
         setIdNilai(id_nilai);
         setMahasiswa(mahasiswa);
         setMataKuliah(matakuliah);
@@ -82,7 +84,7 @@ public class Nilai {
         return nilai_angka;
     }
 
-    public char getNilaiHuruf() {
+    public String getNilaiHuruf() {
         return nilai_huruf;
     }
 
@@ -158,13 +160,14 @@ public class Nilai {
         this.nilai_angka = validasiRentangNilai(nilai_angka, "Nilai Angka");
     }
 
-    public void setNilaiHuruf(char nilai_huruf) {
-        char nilai = Character.toUpperCase(nilai_huruf);
-
-        if ("ABCDE".indexOf(nilai) == -1) {
-            throw new IllegalArgumentException("Nilai Huruf Harus A, B, C, D Atau E!");
+    public void setNilaiHuruf(String nilai_huruf) {
+        if (nilai_huruf == null || nilai_huruf.isBlank()) {
+            throw new IllegalArgumentException("Nilai Huruf Tidak Boleh Kosong!");
         }
-
+        String nilai = nilai_huruf.trim().toUpperCase();
+        if (!VALID_HURUF.contains(nilai)) {
+            throw new IllegalArgumentException("Nilai Huruf Tidak Valid!");
+        }
         this.nilai_huruf = nilai;
     }
 
