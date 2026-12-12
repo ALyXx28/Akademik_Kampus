@@ -94,7 +94,7 @@ public class PenerimaBeasiswaDAOImpl implements PenerimaBeasiswaDAO {
 
     @Override
     public void update(PenerimaBeasiswa pb) throws SQLException {
-        String sql = "UPDATE SET penerima_beasiswa INTO nim = ?, id_beasiswa = ?, tahun_terima = ?, nominal = ?, status = ? WHERE id_penerima = ?";
+        String sql = "UPDATE penerima_beasiswa SET nim = ?, id_beasiswa = ?, tahun_terima = ?, nominal = ?, status = ? WHERE id_penerima = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {

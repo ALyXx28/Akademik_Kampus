@@ -20,8 +20,7 @@ import java.time.Year;
 
 public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
-        private static final String SELECT_JOIN =
-                        "SELECT pm.id_pengampu, pm.tahun_akademik, pm.semester_akademik, " +
+        private static final String SELECT_JOIN = "SELECT pm.id_pengampu, pm.tahun_akademik, pm.semester_akademik, " +
                         "d.nidn, d.nama_dosen, d.jenis_kelamin, d.tempat_lahir, d.tanggal_lahir, " +
                         "d.alamat, d.no_hp, d.email, " +
                         "j.id_jurusan AS djrs_id_jurusan, j.kode_jurusan AS djrs_kode_jurusan, " +
@@ -47,7 +46,7 @@ public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
         @Override
         public void insert(PengampuMatakuliah pm) throws SQLException {
-                String sql = "INSERT INTO pengampu_matakuliah (id_pengampu, nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?)";
+                String sql = "INSERT INTO pengampu_matakuliah (nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?)";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {

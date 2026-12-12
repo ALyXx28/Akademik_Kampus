@@ -79,7 +79,7 @@ public class NilaiDAOImpl implements NilaiDAO {
 
         @Override
         public void insert(Nilai n) throws SQLException {
-                String sql = "INSERT INTO nilai (nim, kode_mk, id_pengampu, tahun_akademik, semester_akademik, nilai_tugas, nilai_uts, nilai uas, nilai_angka, nilai_huruf, bobot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO nilai (nim, kode_mk, id_pengampu, tahun_akademik, semester_akademik, nilai_tugas, nilai_uts, nilai_uas, nilai_angka, nilai_huruf, bobot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -140,7 +140,7 @@ public class NilaiDAOImpl implements NilaiDAO {
 
         @Override
         public void update(Nilai n) throws SQLException {
-                String sql = "UPDATE SET nilai INTO nim = ?, kode_mk = ?, id_pengampu = ?, tahun_akademik = ?, semester_akademik = ?, nilai_tugas = ?, nilai_uts = ?, nilai_uas = ?, nilai_angka = ?, nilai_huruf = ?, bobot = ? WHERE id_nilai = ?";
+                String sql = "UPDATE nilai SET nim = ?, kode_mk = ?, id_pengampu = ?, tahun_akademik = ?, semester_akademik = ?, nilai_tugas = ?, nilai_uts = ?, nilai_uas = ?, nilai_angka = ?, nilai_huruf = ?, bobot = ? WHERE id_nilai = ?";
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
                         ps.setString(1, n.getMahasiswa().getNim());
@@ -164,7 +164,7 @@ public class NilaiDAOImpl implements NilaiDAO {
 
         @Override
         public void delete(int id_nilai) throws SQLException {
-                String sql = "DELETE FROM nilai WHERE id_nilai";
+                String sql = "DELETE FROM nilai WHERE id_nilai = ?";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
