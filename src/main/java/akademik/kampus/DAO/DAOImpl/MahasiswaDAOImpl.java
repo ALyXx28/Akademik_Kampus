@@ -15,8 +15,8 @@ import akademik.kampus.Model.Mahasiswa;
 import java.util.ArrayList;
 
 public class MahasiswaDAOImpl implements MahasiswaDAO {
-    private static final String SELECT_JOIN =
-            "SELECT m.nim, m.nama_mahasiswa, m.jenis_kelamin, m.tempat_lahir, m.tanggal_lahir, " +
+    private static final String SELECT_JOIN = "SELECT m.nim, m.nama_mahasiswa, m.jenis_kelamin, m.tempat_lahir, m.tanggal_lahir, "
+            +
             "m.alamat, m.tahun_masuk, m.status_mahasiswa, m.no_hp, m.email, " +
             "k.id_kecamatan AS mhs_id_kecamatan, k.nama_kecamatan AS mhs_nama_kecamatan, " +
             "k.kabupaten_kota AS mhs_kabupaten_kota, k.provinsi AS mhs_provinsi, " +
@@ -111,7 +111,7 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
 
             int baris = ps.executeUpdate();
             if (baris == 0) {
-                throw new SQLException("Mahasiwa Dengan Nim " + m.getNim() + " Tidak Di Temukan!");
+                throw new SQLException("Mahasiswa Dengan Nim " + m.getNim() + " Tidak Di Temukan!");
             }
         }
     }
@@ -126,7 +126,7 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
 
             int baris = ps.executeUpdate();
             if (baris == 0) {
-                throw new SQLException("Mahasiwa Dengan Nim " + nim + " Tidak Di Temukan!");
+                throw new SQLException("Mahasiswa Dengan Nim " + nim + " Tidak Di Temukan!");
             }
         }
     }

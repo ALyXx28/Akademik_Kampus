@@ -94,8 +94,8 @@ public class Mahasiswa {
             throw new IllegalArgumentException("Nim Tidak Boleh Kosong!");
         }
 
-        if (!nim.trim().matches("\\d{15}")) {
-            throw new IllegalArgumentException("Nim Harus 15 Digit Anggka!");
+        if (!nim.trim().matches("\\d{11}")) {
+            throw new IllegalArgumentException("Nim Harus 11 Digit Anggka!");
         }
 
         this.nim = nim.trim();
