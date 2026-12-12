@@ -12,8 +12,7 @@ import java.sql.*;
 
 public class AsalSekolahDAOImpl implements AsalSekolahDAO {
 
-    private static final String SELECT_JOIN =
-            "SELECT s.id_sekolah, s.npsn, s.nama_sekolah, s.jenis_sekolah, " +
+    private static final String SELECT_JOIN = "SELECT s.id_sekolah, s.npsn, s.nama_sekolah, s.jenis_sekolah, " +
             "k.id_kecamatan, k.nama_kecamatan, k.kabupaten_kota, k.provinsi " +
             "FROM asal_sekolah s " +
             "JOIN kecamatan k ON s.id_kecamatan = k.id_kecamatan";
@@ -101,7 +100,7 @@ public class AsalSekolahDAOImpl implements AsalSekolahDAO {
         }
     }
 
-    public AsalSekolah buatAsalSekolah(ResultSet rs) throws SQLException {
+    private AsalSekolah buatAsalSekolah(ResultSet rs) throws SQLException {
         Kecamatan kecamatan = new Kecamatan(
                 rs.getInt("id_kecamatan"),
                 rs.getString("nama_kecamatan"),

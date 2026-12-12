@@ -176,7 +176,7 @@ public class NilaiDAOImpl implements NilaiDAO {
                 }
         }
 
-        public Jurusan buatJurusan(ResultSet rs, String alias) throws SQLException {
+        private Jurusan buatJurusan(ResultSet rs, String alias) throws SQLException {
                 return new Jurusan(
                                 rs.getInt(alias + "id_jurusan"),
                                 rs.getString(alias + "kode_jurusan"),
@@ -184,7 +184,7 @@ public class NilaiDAOImpl implements NilaiDAO {
                                 rs.getString(alias + "jenjang"));
         }
 
-        public Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
+        private Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
                 return new Kecamatan(
                                 rs.getInt(alias + "id_kecamatan"),
                                 rs.getString(alias + "nama_kecamatan"),
@@ -192,7 +192,7 @@ public class NilaiDAOImpl implements NilaiDAO {
                                 rs.getString(alias + "provinsi"));
         }
 
-        public Nilai buatNilai(ResultSet rs) throws SQLException {
+        private Nilai buatNilai(ResultSet rs) throws SQLException {
 
                 char jenisKelaminMahasiswa = JenisKelamin.validasiJenisKelamin(
                                 rs.getString("mhs_jenis_kelamin"), "Mahasiswa Dengan Nim", rs.getString("nim"));

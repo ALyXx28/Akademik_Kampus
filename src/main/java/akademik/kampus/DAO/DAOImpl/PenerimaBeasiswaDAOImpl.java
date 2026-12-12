@@ -127,7 +127,7 @@ public class PenerimaBeasiswaDAOImpl implements PenerimaBeasiswaDAO {
         }
     }
 
-    public Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
+    private Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
         return new Kecamatan(
                 rs.getInt(alias + "id_kecamatan"),
                 rs.getString(alias + "nama_kecamatan"),
@@ -135,7 +135,7 @@ public class PenerimaBeasiswaDAOImpl implements PenerimaBeasiswaDAO {
                 rs.getString(alias + "provinsi"));
     }
 
-    public PenerimaBeasiswa buatPenerimaBeasiswa(ResultSet rs) throws SQLException {
+    private PenerimaBeasiswa buatPenerimaBeasiswa(ResultSet rs) throws SQLException {
 
         String jk = rs.getString("jenis_kelamin");
 

@@ -14,8 +14,7 @@ import java.util.ArrayList;
 import java.time.Year;
 
 public class MatakuliahDAOImpl implements MatakuliahDAO {
-    private static final String SELECT_JOIN =
-            "SELECT mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, " +
+    private static final String SELECT_JOIN = "SELECT mk.kode_mk, mk.nama_mk, mk.sks, mk.semester, " +
             "km.id_kategori, km.nama_kategori, " +
             "kr.id_kurikulum, kr.tahun_kurikulum, kr.nama_kurikulum, " +
             "j.id_jurusan, j.kode_jurusan, j.nama_jurusan, j.jenjang " +
@@ -110,7 +109,7 @@ public class MatakuliahDAOImpl implements MatakuliahDAO {
         }
     }
 
-    public Matakuliah buatMatakuliah(ResultSet rs) throws SQLException {
+    private Matakuliah buatMatakuliah(ResultSet rs) throws SQLException {
         Jurusan jurusan = new Jurusan(
                 rs.getInt("id_jurusan"),
                 rs.getString("kode_jurusan"),

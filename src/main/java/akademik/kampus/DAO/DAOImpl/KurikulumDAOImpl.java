@@ -11,8 +11,7 @@ import akademik.kampus.Model.Jurusan;
 import akademik.kampus.Model.Kurikulum;
 
 public class KurikulumDAOImpl implements KurikulumDAO {
-    private static final String SELECT_JOIN =
-            "SELECT k.id_kurikulum, k.tahun_kurikulum, k.nama_kurikulum, " +
+    private static final String SELECT_JOIN = "SELECT k.id_kurikulum, k.tahun_kurikulum, k.nama_kurikulum, " +
             "j.id_jurusan, j.kode_jurusan, j.nama_jurusan, j.jenjang " +
             "FROM kurikulum k " +
             "JOIN jurusan j ON k.id_jurusan = j.id_jurusan";
@@ -102,7 +101,7 @@ public class KurikulumDAOImpl implements KurikulumDAO {
         }
     }
 
-    public Kurikulum buatKurikulum(ResultSet rs) throws SQLException {
+    private Kurikulum buatKurikulum(ResultSet rs) throws SQLException {
         Jurusan jurusan = new Jurusan(
                 rs.getInt("id_jurusan"),
                 rs.getString("kode_jurusan"),
