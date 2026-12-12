@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import akademik.kampus.DAO.PenerimaBeasiswaDAO;
+import akademik.kampus.Database.DatabaseConnection;
 import akademik.kampus.MethodClass.JenisKelamin;
 import akademik.kampus.Model.Mahasiswa;
 import akademik.kampus.Model.PenerimaBeasiswa;
@@ -36,26 +37,94 @@ public class PenerimaBeasiswaDAOImpl implements PenerimaBeasiswaDAO {
             "JOIN kecamatan sk ON s.id_kecamatan = sk.id_kecamatan " +
             "JOIN beasiswa b ON pb.id_beasiswa = b.id_beasiswa";
 
+    @Override
     public void insert(PenerimaBeasiswa pb) throws SQLException {
+        String sql = "INSERT INTO penerima_beasiswa (nim, id_beasiswa, tahun_terima, nominal, status) VALUES (?, ?, ?, ?, ?)";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, pb.getMahasiswa().getNim());
+            ps.setInt(2, pb.getBeasiswa().getIdBeasiswa());
+            ps.setInt(3, pb.getTahunTerima().getValue());
+            ps.setBigDecimal(4, pb.getNominal());
+            ps.setString(5, pb.getStatus());
+            ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    pb.setIdPenerima(rs.getInt(1));
+                }
+            }
+        }
     }
 
+    @Override
     public List<PenerimaBeasiswa> findAll() throws SQLException {
+        String sql = SELECT_JOIN + " ORDER BY pb.id_penerima";
         List<PenerimaBeasiswa> isiData = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                isiData.add(buatPenerimaBeasiswa(rs));
+            }
+        }
 
         return isiData;
     }
 
+    @Override
     public PenerimaBeasiswa findById(int id_penerima) throws SQLException {
+        String sql = SELECT_JOIN + " WHERE pb.id_penerima = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_penerima);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatPenerimaBeasiswa(rs);
+                }
+            }
+        }
+
         return null;
     }
 
+    @Override
     public void update(PenerimaBeasiswa pb) throws SQLException {
+        String sql = "UPDATE SET penerima_beasiswa INTO nim = ?, id_beasiswa = ?, tahun_terima = ?, nominal = ?, status = ? WHERE id_penerima = ?";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, pb.getMahasiswa().getNim());
+            ps.setInt(2, pb.getBeasiswa().getIdBeasiswa());
+            ps.setInt(3, pb.getTahunTerima().getValue());
+            ps.setBigDecimal(4, pb.getNominal());
+            ps.setString(5, pb.getStatus());
+            ps.setInt(6, pb.getIdPenerima());
+
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Penerima Beasiswa Dengan Id " + pb.getIdPenerima() + " Tidak Di Temukan");
+            }
+        }
     }
 
+    @Override
     public void delete(int id_penerima) throws SQLException {
+        String sql = "DELETE FROM penerima_beasiswa WHERE id_penerima = ?";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_penerima);
+            int baris = ps.executeUpdate();
+
+            if (baris == 0) {
+                throw new SQLException("Penerima Beasiswa Dengan Id " + id_penerima + " Tidak Di Temukan");
+            }
+        }
     }
 
     public Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {

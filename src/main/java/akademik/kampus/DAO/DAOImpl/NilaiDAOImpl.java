@@ -127,6 +127,7 @@ public class NilaiDAOImpl implements NilaiDAO {
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql)) {
                         ps.setInt(1, id_nilai);
+
                         try (ResultSet rs = ps.executeQuery()) {
                                 if (rs.next()) {
                                         return buatNilai(rs);
